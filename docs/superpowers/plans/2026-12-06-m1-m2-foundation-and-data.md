@@ -126,8 +126,8 @@ def test_format_zero():
 - Produces: `Developer(name)`, `Project(developer_id, name, escrow_account: str | None)`, `Unit(project_id, code)` with unique `(project_id, code)`, `Buyer(developer_id, full_name, phone, whatsapp_opt_in: bool = False)`.
 - Produces fixture `db_session` in `tests/conftest.py`: runs `alembic upgrade head` on `tahseel_test` once per session; each test runs in a transaction rolled back at the end.
 
-- [ ] **Step 1 [Claude]:** Alembic configured from `Settings`, `target_metadata = Base.metadata`, naming convention set on `Base.metadata` (pk/fk/uq/ck/ix) so constraint names are stable.
-- [ ] **Step 2 [Claude writes tests]:** `test_create_property_chain` (developer → project → unit persists and relationships load); `test_unit_code_unique_per_project` (same code twice in one project raises `IntegrityError`; same code in another project is fine); `test_buyer_belongs_to_developer`.
+- [x] **Step 1 [Claude]:** Alembic configured from `Settings`, `target_metadata = Base.metadata`, naming convention set on `Base.metadata` (pk/fk/uq/ck/ix) so constraint names are stable.
+- [x] **Step 2 [Claude writes tests]:** `test_create_property_chain` (developer → project → unit persists and relationships load); `test_unit_code_unique_per_project` (same code twice in one project raises `IntegrityError`; same code in another project is fine); `test_buyer_belongs_to_developer`.
 - [ ] **Step 3 [Maryam]:** Write the four models in `property.py` with `Mapped[...]` typing and relationships.
 - [ ] **Step 4 [Together]:** `uv run alembic revision --autogenerate -m "property tables"`, read the generated file line by line, then `uv run pytest tests/models/test_property.py -v`. Expected: PASS.
 - [ ] **Step 5:** Commit `feat: property models and first migration`.
