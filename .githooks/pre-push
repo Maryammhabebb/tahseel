@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Runs the CI checks before every git push; a failure cancels the push.
+# Enable once per clone:   git config core.hooksPath .githooks
+# Skip for one push:       git push --no-verify
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"

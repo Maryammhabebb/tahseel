@@ -50,4 +50,6 @@ uv run python -m app.seed --reset    # load ~2,000 synthetic contracts
 uv run pytest                        # tests
 uv run ruff check . && uv run ruff format .
 uv run fastapi dev app/main.py       # API at http://localhost:8000/docs
+scripts/check.sh                     # CI checks locally (also runs on git push)
+git config core.hooksPath .githooks  # once per clone: enable the pre-push check
 ```
