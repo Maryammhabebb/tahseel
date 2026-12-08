@@ -73,22 +73,49 @@ tests/seed/test_schedule.py  test_generator.py
 **Interfaces:**
 - Produces: `to_piasters(egp: str | int | Decimal) -> int`, `format_egp(piasters: int) -> str`.
 
-- [ ] **Step 1 [Claude writes tests]:**
+- [x] **Step 1 [Claude writes tests]:**
 
 ```python
-def test_to_piasters_exact():       assert to_piasters("1250000.50") == 125000050
-def test_to_piasters_int():         assert to_piasters(4_000_000) == 400_000_000
-def test_rejects_float():           pytest.raises(TypeError, to_piasters, 10.5)
-def test_rejects_sub_piaster():     pytest.raises(ValueError, to_piasters, "1.005")
-def test_rejects_negative():        pytest.raises(ValueError, to_piasters, "-1")
-def test_format():                  assert format_egp(125000050) == "EGP 1,250,000.50"
-def test_format_zero():             assert format_egp(0) == "EGP 0.00"
+def test_to_piasters_exact():
+    assert to_piasters("1250000.50") == 125000050
+
+
+def test_to_piasters_int():
+    assert to_piasters(4_000_000) == 400_000_000
+
+
+def test_to_piasters_decimal():
+    assert to_piasters(Decimal("0.01")) == 1
+
+
+def test_rejects_float():
+    pytest.raises(TypeError, to_piasters, 10.5)
+
+
+def test_rejects_bool():
+    pytest.raises(TypeError, to_piasters, True)
+
+
+def test_rejects_sub_piaster():
+    pytest.raises(ValueError, to_piasters, "1.005")
+
+
+def test_rejects_negative():
+    pytest.raises(ValueError, to_piasters, "-1")
+
+
+def test_format():
+    assert format_egp(125000050) == "EGP 1,250,000.50"
+
+
+def test_format_zero():
+    assert format_egp(0) == "EGP 0.00"
 ```
 
-- [ ] **Step 2:** Run `uv run pytest tests/test_money.py -v`. Expected: FAIL.
-- [ ] **Step 3 [Maryam]:** Implement with `decimal.Decimal` only. Reject `float` and `bool`.
-- [ ] **Step 4:** Run. Expected: PASS. Claude reviews.
-- [ ] **Step 5:** Commit `feat: money helpers in integer piasters`.
+- [x] **Step 2:** Run `uv run pytest tests/test_money.py -v`. Expected: FAIL.
+- [x] **Step 3 [Maryam]:** Implement with `decimal.Decimal` only. Reject `float` and `bool`. (Written by Claude at Maryam's request, with a walkthrough.)
+- [x] **Step 4:** Run. Expected: PASS. Claude reviews.
+- [x] **Step 5:** Commit `feat: money helpers in integer piasters`.
 
 ### Task 3: Base model, Alembic, property models [Together]
 
